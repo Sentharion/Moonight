@@ -67,7 +67,7 @@ export async function sendPushNotification(
         title: notification.title,
         body: notification.body,
         icon: notification.icon ?? "/icon-192.png",
-        badge: notification.badge ?? "/icon-192.png",
+        badge: notification.badge ?? "/badge.png",
         url: notification.url ?? "/",
     });
 
@@ -99,8 +99,8 @@ export async function sendPushNotification(
 
             const statusCode =
                 typeof error === "object" &&
-                error !== null &&
-                "statusCode" in error
+                    error !== null &&
+                    "statusCode" in error
                     ? (error as { statusCode?: number }).statusCode
                     : undefined;
 

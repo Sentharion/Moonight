@@ -72,23 +72,32 @@ const serwist = new Serwist({
 });
 
 self.addEventListener("push", (event) => {
-    if(!event.data) return;
+    if (!event.data) return;
 
-    try{
+    try {
         const data = event.data.json();
+        const iconUrl = new URL(
+            data.icon ?? "/icon-192.png",
+            self.location.origin
+        ).href;
+        const badgeUrl = new URL(
+            data.badge ?? "/icon-192.png",
+            self.location.origin
+        ).href;
+
         event.waitUntil(
             self.registration.showNotification(data.title ?? "Moonight",
-            {
-                body: data.body ?? "",
-                icon: data.icon ?? "/icon-192.png",
-                badge: data.badge ?? "/icon-192.png",
-                data: {
-                    url: data.url ?? "/",
-                }
-            })
+                {
+                    body: data.body ?? "",
+                    icon: iconUrl,
+                    badge: badgeUrl,
+                    data: {
+                        url: data.url ?? "/",
+                    }
+                })
         );
-    } catch (error){
-       console.error("Push notification error:", error);
+    } catch (error) {
+        console.error("Push notification error:", error);
     }
 });
 
@@ -99,14 +108,14 @@ self.addEventListener("notificationclick", (event) => {
 
     event.waitUntil(
         self.clients.matchAll({
-            type:"window",
+            type: "window",
             includeUncontrolled: true,
         }).then((clients) => {
             const existingClient = clients.find(
                 (client) => "focus" in client
             );
 
-            if(existingClient){
+            if (existingClient) {
                 existingClient.navigate(url);
                 return existingClient.focus();
             }

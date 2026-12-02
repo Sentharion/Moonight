@@ -15,17 +15,29 @@ export default function manifest(): MetadataRoute.Manifest {
 
         icons: [
             {
+                src: "/icon-192.png",
+                sizes: "192x192",
+                type: "image/png",
+                purpose: "any",
+            },
+            {
+                src: "/icon-512.png",
+                sizes: "512x512",
+                type: "image/png",
+                purpose: "any",
+            },
+            {
                 src: "/192-maskable.jpg",
                 sizes: "192x192",
-                type: "image/jpg",
-                purpose: "maskable"
+                type: "image/jpeg",
+                purpose: "maskable",
             },
             {
                 src: "/512-maskable.jpg",
                 sizes: "512x512",
-                type: "image/jpg",
-                purpose: "maskable"
-            }
+                type: "image/jpeg",
+                purpose: "maskable",
+            },
         ],
     };
 }
