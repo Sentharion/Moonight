@@ -10,13 +10,13 @@ export async function proxy(request: NextRequest) {
 
     const supabase = createServerClient(
         process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
         {
             cookies: {
                 getAll() {
                     return request.cookies.getAll();
                 },
-                setAll(cookiesToSet: { name: string; value: string }[]) {
+                setAll(cookiesToSet: { name: string; value: string; options?: Record<string, unknown> }[]) {
                     cookiesToSet.forEach(({ name, value }) =>
                         request.cookies.set(name, value)
                     );
@@ -27,8 +27,8 @@ export async function proxy(request: NextRequest) {
                         },
                     });
 
-                    cookiesToSet.forEach(({ name, value }) =>
-                        response.cookies.set(name, value)
+                    cookiesToSet.forEach(({ name, value, options }) =>
+                        response.cookies.set(name, value, options)
                     );
                 },
             },
@@ -40,8 +40,13 @@ export async function proxy(request: NextRequest) {
     } = await supabase.auth.getUser();
 
     const pathname = request.nextUrl.pathname;
-
-    if (!user && pathname !== "/") {
+    if (
+        !user &&
+        pathname !== "/" &&
+        pathname !== "/forgot-password" &&
+        pathname !== "/reset-password" &&
+        pathname !== "/auth/callback"
+    ) {
         const url = request.nextUrl.clone();
         url.pathname = "/";
 

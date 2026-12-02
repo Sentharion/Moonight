@@ -10,7 +10,7 @@ const NavBar = () => {
     const currentTabs = isRoom ? Tabs : PreTabs;
     const inviteCode = isRoom ? pathname.split("/")[2] : undefined;
 
-    if(pathname === "/") return null;
+    if (pathname === "/" || pathname === "/forgot-password" || pathname === "/reset-password") return null;
 
     return (
         <nav className="hidden sm:flex sm:justify-center max-w-7xl mx-auto w-full pt-4 gap-2">

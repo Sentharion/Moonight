@@ -17,7 +17,7 @@ const MobileNavbar = () => {
     return (
         <nav
             className={`fixed bottom-0 left-0 right-0 z-50 border-t-2 border-neon-pink bg-card-bg dark:bg-[#0a0a14] shadow-[0_-4px_24px_#ff2d7820] sm:hidden ${
-                pathname === "/" ? "hidden" : "flex"
+                pathname === "/" || pathname === "/forgot-password" || pathname === "/reset-password" ? "hidden" : "flex"
             }`}
         >
             {currentTabs.map((item: Tab) => {
