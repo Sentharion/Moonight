@@ -81,7 +81,7 @@ self.addEventListener("push", (event) => {
             self.location.origin
         ).href;
         const badgeUrl = new URL(
-            data.badge ?? "/icon-192.png",
+            data.badge ?? "/badge.png",
             self.location.origin
         ).href;
 
