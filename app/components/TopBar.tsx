@@ -59,7 +59,7 @@ const TopBar = () => {
     loadTitle();
   }, [pathname, supabase]);
 
-  if(pathname === "/") return null;
+  if (pathname === "/" || pathname === "/forgot-password" || pathname === "/reset-password") return null;
 
   return (
     <header className={`mt-1 bg-card-bg border-b border-border dark:bg-[#0a0a14] dark:border-transparent ${pathname === "/create" ? "border-b-2! border-neon-pink!" : ""}`}>

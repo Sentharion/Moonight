@@ -2,12 +2,12 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { createClient } from "./lib/supabase/client";
-
 import { ensureUserProfile } from "./lib/queries/user";
 import { useAuth } from "./providers/AuthProvider";
+import Link from "next/link";
 
 export default function Home() {
-  const {session, loading: authLoading} = useAuth();
+  const { session, loading: authLoading } = useAuth();
   const router = useRouter();
   const [loginUser, setLoginUser] = useState("");
   const [loginPass, setLoginPass] = useState("");
@@ -281,7 +281,7 @@ export default function Home() {
             </form>
           )}
 
-
+          <Link href="/forgot-password" className="vhs-badge text-neon-pink text-center hover:text-neon-pink/70 cursor-pointer">Zapomniałeś hasła?</Link>
           {!register ? (<div className="vhs-badge text-center text-text-light mt-1">Nie masz konta? <button onClick={handleSetRegister} className="text-neon-pink hover:text-neon-pink/70 cursor-pointer">Zarejestruj się</button></div>) : (<div className="vhs-badge text-center text-text-light mt-1">Masz konto? <button onClick={handleSetRegister} className="text-neon-pink hover:text-neon-pink/70 cursor-pointer">Zaloguj się</button></div>)}
         </div>
 
